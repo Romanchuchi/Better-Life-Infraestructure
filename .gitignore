@@ -1,0 +1,12 @@
+# No subir contraseñas
+.env
+
+# No subir los datos pesados de la base de datos (Postgres)
+data/
+
+# No subir logs de acceso
+logs/
+
+# Ignorar archivos temporales de editores
+.vscode/
+node_modules/

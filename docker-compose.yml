@@ -1,0 +1,56 @@
+services:
+  # Base de Datos PostgreSQL (Aislada en backend_net)
+  db:
+    image: postgres:15-alpine
+    container_name: betterLife_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    networks:
+      - backend_net
+    volumes:
+      - ./data:/var/lib/postgresql/data
+
+  # Simulación de la API (DAM)
+  api:
+    image: alpine:latest
+    container_name: betterLife_api
+    command: sh -c "echo 'Esperando código de DAM...' && sleep infinity"
+    networks:
+      - backend_net
+      - frontend_net
+    depends_on:
+      - db
+
+  # Simulación de la Web (DAW)
+  frontend:
+    image: nginx:alpine
+    container_name: betterLife_web
+    volumes:
+      - ./www:/usr/share/nginx/html:ro
+    networks:
+      - frontend_net
+
+  # Proxy Inverso (La única puerta de entrada)
+  proxy:
+    image: nginx:alpine
+    container_name: betterLife_proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - frontend_net
+    depends_on:
+      - frontend
+      - api
+
+networks:
+  frontend_net:
+    name: betterlife_frontend_net 
+    driver: bridge
+  backend_net:
+    name: betterlife_backend_net  
+    driver: bridge
