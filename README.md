@@ -17,7 +17,7 @@ cd Better-Life-Infraestructure
 2. Configurar el entorno (.env)
 Por seguridad, las contraseñas no se suben a GitHub. Crea un archivo llamado .env en la raíz del proyecto y pega el siguiente contenido:
 
-DB_NAME=betterLife_db
+DB_NAME=betterlife_db
 DB_USER=admin_better
 DB_PASSWORD=Life_pass_secure
 
