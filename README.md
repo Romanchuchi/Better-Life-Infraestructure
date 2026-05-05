@@ -1,73 +1,88 @@
-# 🏗️ Better Life - Infraestructura de Microservicios (ASIX)
+# 🏗️ Better Life - Infraestructura de Microserveis (ASIX)
 
-¡Bienvenidos al entorno de desarrollo! Este repositorio contiene la infraestructura necesaria para que el equipo de **DAW** y **DAM** pueda trabajar en un entorno profesional, escalable y seguro.
+Benvinguts a l'entorn de desenvolupament! Aquest repositori conté la infraestructura necessària perquè l'equip de **DAW** i **DAM** pugui treballar en un entorn professional, escalable i segur, ara totalment desplegat al núvol mitjançant AWS.
 
 ---
 
-## 🚀 GUÍA RÁPIDA: Cómo empezar a trabajar (Para el Equipo)
+## 🚀 GUIA RÀPIDA: Com començar a treballar (Per a l'Equip)
 
-Si acabas de unirte al proyecto o necesitas desplegar el entorno en una máquina nueva, sigue estos pasos:
+Si t'acabes d'unir al projecte o necessites desplegar l'entorn en una màquina nova, segueix aquests passos:
 
-### 1. Clonar el repositorio
-Abre tu terminal en la carpeta de destino y ejecuta:
+### 1. Clonar el repositori
+Obre la teva terminal a la carpeta de destí i executa:
 ```bash
 git clone [https://github.com/Romanmunozsoto/Better-Life-Infraestructure.git](https://github.com/Romanmunozsoto/Better-Life-Infraestructure.git)
 cd Better-Life-Infraestructure
 
-2. Configurar el entorno (.env)
-Por seguridad, las contraseñas no se suben a GitHub. Crea un archivo llamado .env en la raíz del proyecto y pega el siguiente contenido:
+2. Configurar l'entorn (.env)
+Per seguretat, les contrasenyes no es pugen a GitHub. Crea un fitxer anomenat .env a l'arrel del projecte i pega el següent contingut:
 
+Plaintext
 DB_NAME=betterlife_db
 DB_USER=admin_better
 DB_PASSWORD=Life_pass_secure
 
-3. Desplegar con Docker
-Asegúrate de tener Docker Desktop abierto y lanza el comando:
+3. Desplegar amb Docker
+Assegura't de tenir Docker instal·lat i llança el comandament:
 
-docker compose up -d
+Bash
+sudo docker compose up -d
 
-4. Direcciones de acceso local
+4. Adreces d'accés (Producció AWS)
+Web (Frontend): http://52.90.88.152
 
-Web (Frontend): http://localhost
+API (Backend): http://52.90.88.152/api
 
-API (Backend): http://localhost/api
-
-Base de Datos: Acceso por puerto 5432 (PostgreSQL)
-
-
-Sprint 1: Cimientos y Orquestación
-El objetivo principal fue estandarizar el entorno de trabajo para evitar conflictos de versiones entre desarrolladores:
-
-Estructura de Directorios: Organización profesional de carpetas para código fuente, configuraciones de servidor y persistencia de datos.
-
-Dockerización: Creación del archivo docker-compose.yml para gestionar contenedores ligeros basados en Alpine Linux.
-
-Entorno inicial: Despliegue de un servidor web estático y una API de pruebas para validar la comunicación interna.
+Base de Dades: Accés per port 5432 (PostgreSQL)
 
 
-Sprint 2: Seguridad, Proxy y Persistencia de Datos
-En esta fase, elevamos la infraestructura a un estándar de producción:
+📅 Cronograma de Desenvolupament (8 Sprints)
+Sprint 1: Ciments i Orquestació
+L'objectiu principal va ser estandarditzar l'entorn de treball per evitar conflictes de versions entre desenvolupadors:
 
-Migración a PostgreSQL 15: Sustituimos motores básicos por una base de datos relacional robusta, configurada para soportar las cargas de trabajo del equipo.
+Estructura de Directoris: Organització professional de carpetes per a codi font, configuracions de servidor i persistència de dades.
 
-Implementación de Proxy Inverso (Nginx): Configuramos Nginx como único punto de entrada (Puerto 80). El proxy se encarga de redirigir el tráfico internamente, mejorando la seguridad y simplificando el acceso.
+Dockerització: Creació del fitxer docker-compose.yml per gestionar contenidors lleugers basats en Alpine Linux.
 
-Hardening y Seguridad: * Gestión de secretos mediante variables de entorno.
+Entorn inicial: Desplegament d'un servidor web estàtic i una API de proves per validar la comunicació interna.
 
-Uso estricto de .gitignore para proteger la carpeta de datos (data/) y el archivo de claves (.env).
+Sprint 2: Virtualització i Control de Versions
+Configuració del repositori de GitHub per al control de versions.
 
-Persistencia Garantizada: Configuración de volúmenes para asegurar que la información de la base de datos sobreviva a reinicios o paradas del servidor.
+Selecció de l'entorn de desplegament inicial en entorn local.
 
+Sprint 3: Seguretat, Proxy i Xarxes Virtuals
+Vam elevar la infraestructura a un estàndard de producció:
 
-Panel de Control del Administrador
-Usa estos comandos en la terminal para gestionar y auditar el sistema:
+Xarxes Aïllades: Implementació de xarxes virtuals per separar el trànsit de frontend i backend.
 
-Acción	                            Comando
-Comprobar estado	        docker compose ps
-Ver logs en tiempo real	    docker compose logs -f proxy
-Acceder a la Base de Datos	docker exec -it betterLife_db psql -U admin_better -d betterLife_db
-Recargar Nginx (sin parada)	docker exec betterLife_proxy nginx -s reload
-Detener el sistema	        docker compose stop
+Gestió de Secrets: Ús estricte de variables d'entorn (.env) i .gitignore per protegir dades sensibles.
 
+Sprint 4: Persistència i Emmagatzematge
+Persistència Garantida: Configuració de volums per assegurar que la informació de la base de dades sobrevisqui a reinicis del servidor.
 
-Responsable Técnico: Román - Especialidad ASIX (Administración de Sistemas Informáticos en Red)
+Resolució de conflictes de permisos en volums de Docker.
+
+Sprint 5: Disseny Avançat de la Base de Dades (ERD)
+Creació del model de dades detallat per a la gestió de salut, entrenaments i fisioteràpia.
+
+Desenvolupament del diagrama Entitat-Relació (ERD) professional.
+
+Sprint 6: Implementació del Motor de Dades
+Migració a PostgreSQL 15: Substitució de motors bàsics per una base de dades relacional robusta.
+
+Esquema Professional: Execució d'schema.sql amb l'ús d'identificadors UUID per a millorar la seguretat.
+
+Sprint 7: Proxy Invers (Nginx) i Orquestació
+Configuració de Nginx com a únic punt d'entrada (Port 80).
+
+El proxy s'encarrega de redirigir el trànsit internament, millorant la seguretat i simplificant l'accés.
+
+Sprint 8: Desplegament Cloud (AWS)
+Migració final de tota la infraestructura a una instància AWS EC2.
+
+Configuració de Security Groups (Tallafocs) per permetre el trànsit web públic.
+
+Integració final del frontend real del projecte dins de l'orquestració.
+
+🛠️ Panell de Control de l'AdministradorUtilitza aquests comandaments a la terminal per gestionar i auditar el sistema:AccióComandamentComprovar estatsudo docker compose psActualitzar des de GitHubgit fetch origin main && git reset --hard origin/mainVeure logs en temps realsudo docker compose logs -f proxyAccedir a la Base de Dadessudo docker exec -it betterLife_db psql -U admin_better -d betterLife_dbRecarregar Nginx (sense parada)sudo docker exec betterLife_proxy nginx -s reloadAturar el sistemasudo docker compose stop
