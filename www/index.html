@@ -1,1 +1,766 @@
-<h1>Better Live en Construccion</h1> 
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BetterLife — Transforma els teus hàbits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:    #1DBC78;
+      --green-d:  #13935D;
+      --green-xl: #D4F7E8;
+      --ink:      #0D1117;
+      --ink-2:    #1E2730;
+      --muted:    #6B7A8D;
+      --surface:  #F5FAF7;
+      --white:    #FFFFFF;
+      --accent:   #FF6B35;
+      --radius:   18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6vw;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(29,188,120,.12);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.55rem;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+    .logo span { color: var(--green); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--muted);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green); color: #fff;
+      border: none; border-radius: 50px; padding: 10px 22px;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 500;
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--green-d); transform: translateY(-1px); }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      padding: 120px 6vw 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 110% 30%, rgba(29,188,120,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at -10% 80%, rgba(29,188,120,.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-xl); color: var(--green-d);
+      border-radius: 50px; padding: 6px 16px;
+      font-size: .82rem; font-weight: 500; margin-bottom: 1.4rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-badge .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:.5; transform:scale(1.4); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -.03em;
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-d) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 1.4rem; font-size: 1.1rem; color: var(--muted);
+      line-height: 1.7; max-width: 480px;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--green); color: #fff;
+      border: none; border-radius: 50px; padding: 14px 30px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(29,188,120,.35);
+    }
+    .btn-primary:hover {
+      background: var(--green-d); transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(29,188,120,.4);
+    }
+    .btn-ghost {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid rgba(13,17,23,.15);
+      border-radius: 50px; padding: 14px 28px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: border-color .2s, transform .15s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost:hover { border-color: var(--green); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 2.8rem;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .stat strong {
+      display: block; font-family: 'Syne', sans-serif;
+      font-size: 1.7rem; font-weight: 800; color: var(--ink);
+    }
+    .stat span { font-size: .82rem; color: var(--muted); }
+
+    /* Phone mockup */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      position: relative;
+      animation: fadeIn .9s .2s ease both;
+    }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    .phone-wrap {
+      position: relative; width: 280px;
+      filter: drop-shadow(0 32px 60px rgba(29,188,120,.25));
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    .phone {
+      width: 100%;
+      background: var(--ink-2);
+      border-radius: 42px;
+      border: 8px solid #2A3340;
+      aspect-ratio: 9/19;
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-notch {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      width: 90px; height: 26px;
+      background: var(--ink); border-radius: 13px; z-index: 2;
+    }
+    .phone-screen {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #0D1117 0%, #1a2535 100%);
+      padding: 50px 18px 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .app-header {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .app-greeting { color: #fff; font-size: .7rem; font-weight: 500; }
+    .app-greeting strong { display: block; font-size: .95rem; color: var(--green); }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--green); }
+
+    .progress-card {
+      background: rgba(255,255,255,.05); border-radius: 14px; padding: 14px;
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    .progress-label { color: rgba(255,255,255,.5); font-size: .62rem; margin-bottom: 8px; }
+    .progress-bar {
+      height: 6px; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 72%;
+      background: linear-gradient(90deg, var(--green), #5bf5c0);
+      border-radius: 6px;
+    }
+    .progress-val { color: #fff; font-size: .85rem; font-weight: 600; margin-top: 6px; }
+
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .app-tile {
+      background: rgba(255,255,255,.05); border-radius: 12px; padding: 12px;
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    .tile-icon { font-size: 1.2rem; margin-bottom: 5px; }
+    .tile-label { color: rgba(255,255,255,.45); font-size: .55rem; }
+    .tile-val { color: #fff; font-size: .78rem; font-weight: 600; }
+
+    .app-meal {
+      background: rgba(29,188,120,.12); border-radius: 12px; padding: 12px;
+      border: 1px solid rgba(29,188,120,.2);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .meal-icon { font-size: 1.4rem; }
+    .meal-text { color: rgba(255,255,255,.7); font-size: .6rem; line-height: 1.4; }
+    .meal-text strong { color: var(--green); display: block; font-size: .65rem; }
+
+    /* floating badges */
+    .badge-float {
+      position: absolute;
+      background: #fff; border-radius: 14px; padding: 10px 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      display: flex; align-items: center; gap: 9px;
+      font-size: .78rem; font-weight: 500; white-space: nowrap;
+    }
+    .badge-float .icon { font-size: 1.2rem; }
+    .badge1 { top: 15%; left: -90px; animation: float 4.5s 1s ease-in-out infinite; }
+    .badge2 { bottom: 20%; right: -80px; animation: float 5.5s .5s ease-in-out infinite; }
+
+    /* ── SECTION COMMON ──────────────────────── */
+    section { padding: 96px 6vw; }
+    .section-label {
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--green); margin-bottom: .8rem;
+    }
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 800; line-height: 1.15; letter-spacing: -.03em;
+    }
+    .section-sub {
+      margin-top: 1rem; color: var(--muted); font-size: 1.05rem;
+      line-height: 1.7; max-width: 540px;
+    }
+
+    /* ── PROBLEM ─────────────────────────────── */
+    .problem { background: var(--ink); color: #fff; }
+    .problem .section-label { color: var(--green); }
+    .problem h2 { color: #fff; }
+    .problem .section-sub { color: rgba(255,255,255,.55); }
+    .problem-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .prob-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius); padding: 2rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .prob-card:hover { border-color: var(--green); transform: translateY(-4px); }
+    .prob-num {
+      font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+      color: var(--green); line-height: 1; margin-bottom: .5rem;
+    }
+    .prob-card p { color: rgba(255,255,255,.6); font-size: .95rem; line-height: 1.6; }
+    .prob-card strong { color: #fff; }
+
+    /* ── FEATURES ────────────────────────────── */
+    .features { background: var(--surface); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .feat-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 2rem; border: 1px solid rgba(29,188,120,.1);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .feat-card:hover {
+      box-shadow: 0 12px 40px rgba(29,188,120,.15);
+      transform: translateY(-5px);
+    }
+    .feat-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--green-xl); display: flex; align-items: center;
+      justify-content: center; font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .feat-card h3 {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+      margin-bottom: .6rem; letter-spacing: -.02em;
+    }
+    .feat-card p { color: var(--muted); font-size: .93rem; line-height: 1.65; }
+
+    /* ── HOW IT WORKS ────────────────────────── */
+    .how { background: var(--white); }
+    .how-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+      margin-top: 3rem; position: relative;
+    }
+    .how-steps::after {
+      content: '';
+      position: absolute; top: 34px; left: 10%; right: 10%;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, var(--green) 0, var(--green) 12px, transparent 12px, transparent 24px);
+      z-index: 0;
+    }
+    .step { text-align: center; position: relative; z-index: 1; }
+    .step-num {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: var(--green); color: #fff;
+      font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 4px 18px rgba(29,188,120,.4);
+    }
+    .step h4 {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+      margin-bottom: .5rem; letter-spacing: -.02em;
+    }
+    .step p { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+
+    /* ── PLANS ───────────────────────────────── */
+    .plans { background: var(--surface); }
+    .plans-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-top: 3rem; align-items: start;
+    }
+    .plan-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 2.2rem; border: 1.5px solid rgba(29,188,120,.12);
+      transition: transform .25s;
+    }
+    .plan-card:hover { transform: translateY(-4px); }
+    .plan-card.featured {
+      background: var(--ink); color: #fff;
+      border-color: var(--green);
+      box-shadow: 0 16px 50px rgba(29,188,120,.25);
+      position: relative;
+    }
+    .plan-card.featured::before {
+      content: '⭐ Més popular';
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: #fff;
+      font-size: .72rem; font-weight: 600; padding: 4px 14px;
+      border-radius: 50px; white-space: nowrap; letter-spacing: .04em;
+    }
+    .plan-name {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+      letter-spacing: -.02em; margin-bottom: .4rem;
+    }
+    .plan-price {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.4rem;
+      line-height: 1; letter-spacing: -.04em;
+    }
+    .plan-price sub { font-size: 1rem; font-weight: 500; opacity: .7; }
+    .plan-desc { font-size: .88rem; color: var(--muted); margin: .6rem 0 1.4rem; line-height: 1.5; }
+    .plan-card.featured .plan-desc { color: rgba(255,255,255,.55); }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.8rem; }
+    .plan-features li {
+      font-size: .9rem; display: flex; align-items: center; gap: 9px; color: var(--muted);
+    }
+    .plan-card.featured .plan-features li { color: rgba(255,255,255,.7); }
+    .plan-features li::before {
+      content: '✓'; color: var(--green); font-weight: 700; font-size: .85rem;
+      flex-shrink: 0;
+    }
+    .plan-btn {
+      width: 100%; border-radius: 50px; padding: 13px;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 500;
+      cursor: pointer; transition: .2s;
+    }
+    .plan-btn-ghost {
+      background: transparent; border: 1.5px solid rgba(29,188,120,.25); color: var(--ink);
+    }
+    .plan-btn-ghost:hover { border-color: var(--green); }
+    .plan-btn-solid {
+      background: var(--green); color: #fff; border: none;
+      box-shadow: 0 4px 20px rgba(29,188,120,.35);
+    }
+    .plan-btn-solid:hover { background: var(--green-d); }
+
+    /* ── TECH ────────────────────────────────── */
+    .tech { background: var(--ink); color: #fff; }
+    .tech .section-label { color: var(--green); }
+    .tech h2 { color: #fff; }
+    .tech .section-sub { color: rgba(255,255,255,.55); }
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .tech-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius); padding: 1.5rem; text-align: center;
+      transition: border-color .25s, transform .2s;
+    }
+    .tech-card:hover { border-color: var(--green); transform: translateY(-3px); }
+    .tech-emoji { font-size: 2rem; margin-bottom: .8rem; }
+    .tech-name {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem;
+      color: #fff; margin-bottom: .3rem;
+    }
+    .tech-desc { color: rgba(255,255,255,.45); font-size: .8rem; line-height: 1.5; }
+
+    /* ── CTA ─────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-d) 100%);
+      text-align: center; padding: 100px 6vw;
+    }
+    .cta-section h2 { color: #fff; max-width: 600px; margin: 0 auto; }
+    .cta-section p {
+      color: rgba(255,255,255,.8); margin: 1.2rem auto 2.4rem;
+      font-size: 1.1rem; max-width: 480px; line-height: 1.7;
+    }
+    .btn-white {
+      background: #fff; color: var(--green-d);
+      border: none; border-radius: 50px; padding: 15px 36px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--ink-2); color: rgba(255,255,255,.45);
+      padding: 3rem 6vw;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer .logo { color: #fff; }
+    footer p { font-size: .84rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,.45); text-decoration: none; font-size: .84rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--green); }
+
+    /* ── SCROLL ANIMATIONS ───────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 100px 6vw 60px; }
+      .hero-sub { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .problem-grid, .features-grid, .plans-grid, .tech-grid { grid-template-columns: 1fr 1fr; }
+      .how-steps { grid-template-columns: 1fr 1fr; }
+      .how-steps::after { display: none; }
+    }
+    @media (max-width: 600px) {
+      .problem-grid, .features-grid, .plans-grid, .tech-grid, .how-steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Better<span>Life</span></div>
+    <ul class="nav-links">
+      <li><a href="#features">Funcionalitats</a></li>
+      <li><a href="#how">Com funciona</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#tech">Tecnologia</a></li>
+    </ul>
+    <button class="nav-cta">Comença gratis</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Ara disponible en beta
+      </div>
+      <h1>Transforma els teus<br><em>hàbits de vida</em></h1>
+      <p class="hero-sub">
+        BetterLife és la plataforma digital que t'acompanya en el camí cap a una vida més saludable. Entrenament personalitzat, nutrició intel·ligent i seguiment del teu progrés. Tot en un sol lloc.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary">Descarregar l'app →</button>
+        <button class="btn-ghost"><span>▶</span> Veure demo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>100%</strong><span>Personalitzat</span></div>
+        <div class="stat"><strong>2 en 1</strong><span>App + Web</span></div>
+        <div class="stat"><strong>∞</strong><span>Millores</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-wrap">
+        <div class="badge-float badge1">
+          <span class="icon">🔥</span>
+          <div>
+            <strong style="display:block;font-size:.85rem">+340 kcal</strong>
+            <span style="color:var(--muted);font-size:.72rem">Avui cremades</span>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-header">
+              <div class="app-greeting">
+                Bon dia! 👋
+                <strong>Carmen</strong>
+              </div>
+              <div class="avatar"></div>
+            </div>
+            <div class="progress-card">
+              <div class="progress-label">OBJECTIU SETMANAL</div>
+              <div class="progress-bar"><div class="progress-fill"></div></div>
+              <div class="progress-val">72% completat</div>
+            </div>
+            <div class="app-grid">
+              <div class="app-tile">
+                <div class="tile-icon">💪</div>
+                <div class="tile-label">ENTRENAMENT</div>
+                <div class="tile-val">45 min</div>
+              </div>
+              <div class="app-tile">
+                <div class="tile-icon">💧</div>
+                <div class="tile-label">HIDRATACIÓ</div>
+                <div class="tile-val">1.8 L</div>
+              </div>
+              <div class="app-tile">
+                <div class="tile-icon">😴</div>
+                <div class="tile-label">SON</div>
+                <div class="tile-val">7h 30m</div>
+              </div>
+              <div class="app-tile">
+                <div class="tile-icon">🥗</div>
+                <div class="tile-label">CALORIES</div>
+                <div class="tile-val">1.840</div>
+              </div>
+            </div>
+            <div class="app-meal">
+              <span class="meal-icon">🍳</span>
+              <div class="meal-text">
+                <strong>Proper àpat recomanat</strong>
+                Esmorzar proteïc: 450 kcal
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="badge-float badge2">
+          <span class="icon">🏆</span>
+          <div>
+            <strong style="display:block;font-size:.85rem">Racha de 7 dies</strong>
+            <span style="color:var(--muted);font-size:.72rem">Segueix així!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem" id="problem">
+    <div class="section-label">El problema</div>
+    <h2>La crisi silenciosa<br>de la salut moderna</h2>
+    <p class="section-sub">Milions de persones volen millorar la seva salut però no saben per on començar ni tenen una guia clara.</p>
+    <div class="problem-grid">
+      <div class="prob-card reveal">
+        <div class="prob-num">73%</div>
+        <p><strong>de les persones</strong> abandonen els seus propòsits de salut en menys de 3 mesos per falta d'estructura i seguiment.</p>
+      </div>
+      <div class="prob-card reveal">
+        <div class="prob-num">4 de 5</div>
+        <p><strong>adults urbans</strong> pateixen estrès crònic relacionat amb la manca d'hàbits saludables estructurats.</p>
+      </div>
+      <div class="prob-card reveal">
+        <div class="prob-num">60%</div>
+        <p><strong>de les dietes</strong> fracassen perquè no estan personalitzades ni adaptades al ritme de vida real de cada persona.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-label">Funcionalitats</div>
+    <h2>Tot el que necessites<br>per canviar els teus hàbits</h2>
+    <p class="section-sub">Una plataforma integral que s'adapta a tu, no al revés. Des del primer dia.</p>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">🏋️</div>
+        <h3>Rutines Personalitzades</h3>
+        <p>Exercici adaptat al teu nivell, objectius i temps disponible. Des de principiants fins a atletes avançats.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🥗</div>
+        <h3>Nutrició Intel·ligent</h3>
+        <p>Plans nutricionals clars i fàcils de seguir. Receptes i recomanacions que s'adapten als teus gustos i necessitats.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">📊</div>
+        <h3>Seguiment del Progrés</h3>
+        <p>Visualitza la teva evolució amb gràfiques i mètriques detallades. Cada avenç, per petit que sigui, comptat.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🧘</div>
+        <h3>Gestió de l'Estrès</h3>
+        <p>Tècniques de mindfulness i descans integrades en la teva rutina diària per a un benestar complet.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">👨‍⚕️</div>
+        <h3>Atenció Especialitzada</h3>
+        <p>Accés a professionals del sector salut i fitness en el pla premium. Suport humà real quan el necessites.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🛒</div>
+        <h3>Botiga de Benestar</h3>
+        <p>Productes seleccionats per experts en salut, amb descomptes exclusius per als usuaris de la plataforma.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="section-label">Com funciona</div>
+    <h2>Començ a en 4 passos simples</h2>
+    <p class="section-sub">Sense complicacions. El procés és intuïtiu i ràpid per a que puguis centrar-te en el que importa: la teva salut.</p>
+    <div class="how-steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h4>Crea el teu perfil</h4>
+        <p>Respon un breu qüestionari sobre els teus objectius, nivell i estil de vida.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h4>Rep el teu pla</h4>
+        <p>L'app genera automàticament un pla d'entrenament i nutrició adaptat exclusivament a tu.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h4>Segueix la rutina</h4>
+        <p>Executa les teves rutines diàries guiades i registra els teus àpats fàcilment.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <h4>Millora cada dia</h4>
+        <p>L'algoritme aprèn de tu i ajusta constantment el pla perquè sempre avanços.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="plans" id="plans">
+    <div class="section-label">Plans i preus</div>
+    <h2>Comença gratuïtament,<br>creix sense límits</h2>
+    <p class="section-sub">Tria el pla que millor s'adapta al teu moment. Pots canviar quan vulguis.</p>
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <div class="plan-name">Gratuït</div>
+        <div class="plan-price">0€<sub>/mes</sub></div>
+        <p class="plan-desc">Ideal per a descobrir BetterLife i crear els primers hàbits.</p>
+        <ul class="plan-features">
+          <li>Consells i guies generals de salut</li>
+          <li>Seguiment bàsic d'activitat</li>
+          <li>Accés a la comunitat</li>
+          <li>Receptes saludables bàsiques</li>
+        </ul>
+        <button class="plan-btn plan-btn-ghost">Comença gratis</button>
+      </div>
+      <div class="plan-card featured reveal">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">9.99€<sub>/mes</sub></div>
+        <p class="plan-desc">Per a qui vol resultats reals amb suport professional.</p>
+        <ul class="plan-features">
+          <li>Pla d'entrenament 100% personalitzat</li>
+          <li>Nutrició i dietes avançades</li>
+          <li>Atenció humana especialitzada</li>
+          <li>Mètriques i gràfiques detallades</li>
+          <li>Descomptes a la botiga integrada</li>
+          <li>Sense publicitat</li>
+        </ul>
+        <button class="plan-btn plan-btn-solid">Prova 14 dies gratis</button>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-name">Empreses</div>
+        <div class="plan-price">A mida</div>
+        <p class="plan-desc">Per a empreses que volen cuidar el benestar dels seus equips.</p>
+        <ul class="plan-features">
+          <li>Llicències per equips</li>
+          <li>Dashboard d'empresa</li>
+          <li>Reptes col·lectius</li>
+          <li>Informes de benestar laboral</li>
+          <li>Integració amb RRHH</li>
+        </ul>
+        <button class="plan-btn plan-btn-ghost">Contacta'ns</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section class="tech" id="tech">
+    <div class="section-label">Tecnologia</div>
+    <h2>Construït per durar</h2>
+    <p class="section-sub">Una infraestructura robusta, segura i escalable que garanteix la millor experiència.</p>
+    <div class="tech-grid">
+      <div class="tech-card reveal">
+        <div class="tech-emoji">📱</div>
+        <div class="tech-name">React Native</div>
+        <div class="tech-desc">App mòbil nativa per a iOS i Android amb rendiment màxim.</div>
+      </div>
+      <div class="tech-card reveal">
+        <div class="tech-emoji">⚙️</div>
+        <div class="tech-name">Django Backend</div>
+        <div class="tech-desc">Sistema potent i segur per a la gestió intel·ligent de dades.</div>
+      </div>
+      <div class="tech-card reveal">
+        <div class="tech-emoji">🐳</div>
+        <div class="tech-name">Docker</div>
+        <div class="tech-desc">Contenidors orquestrats per a un desplegament fiable i escalable.</div>
+      </div>
+      <div class="tech-card reveal">
+        <div class="tech-emoji">☁️</div>
+        <div class="tech-name">AWS Cloud</div>
+        <div class="tech-desc">Infraestructura cloud amb alta disponibilitat i seguretat avançada.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Comença avui el teu camí cap a una vida millor</h2>
+    <p>Uneix-te a les persones que ja han decidit canviar els seus hàbits amb BetterLife. El primer pas és el més important.</p>
+    <button class="btn-white">Descarregar l'app gratuïtament →</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">Better<span style="color:var(--green)">Life</span></div>
+    <p>© 2026 BetterLife — Transforma la teva vida, un hàbit a la vegada.</p>
+    <div class="footer-links">
+      <a href="#">Privacitat</a>
+      <a href="#">Termes</a>
+      <a href="#">Contacte</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
