@@ -1,56 +1,73 @@
 services:
-  # Base de Datos PostgreSQL (Aislada en backend_net)
+  # Base de Datos (PostgreSQL 15)
   db:
-    image: postgres:15-alpine
+    image: postgres:15
     container_name: betterLife_db
     restart: always
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - backend_net
-    volumes:
-      - ./data:/var/lib/postgresql/data
 
-  # Simulación de la API (DAM)
+  # Backend (Django)
   api:
-    image: alpine:latest
+    build: ./Better-Life-Backend
     container_name: betterLife_api
-    command: sh -c "echo 'Esperando código de DAM...' && sleep infinity"
+    restart: always
+    env_file: .env
+    depends_on:
+      - db
     networks:
       - backend_net
       - frontend_net
-    depends_on:
-      - db
 
-  # Simulación de la Web (DAW)
+  # Frontend (Web de DAW)
   frontend:
     image: nginx:alpine
     container_name: betterLife_web
+    restart: always
     volumes:
       - ./www:/usr/share/nginx/html:ro
     networks:
       - frontend_net
 
-  # Proxy Inverso (La única puerta de entrada)
+  # Proxy Inverso (Nginx - La única puerta de entrada)
   proxy:
     image: nginx:alpine
     container_name: betterLife_proxy
+    restart: always
     ports:
       - "80:80"
     volumes:
       - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
-    networks:
-      - frontend_net
     depends_on:
       - frontend
       - api
+    networks:
+      - frontend_net
+
+  # Administrador de BD
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: betterLife_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "8080:80"
+    networks:
+      - backend_net
 
 networks:
-  frontend_net:
-    name: betterlife_frontend_net 
-    driver: bridge
   backend_net:
-    name: betterlife_backend_net  
     driver: bridge
+  frontend_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
