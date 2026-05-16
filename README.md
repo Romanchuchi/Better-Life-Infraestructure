@@ -63,11 +63,11 @@ sudo docker compose up -d
 
 ### 4. Adreces d'accés (Producció AWS)
 
-| Servei | URL / Accés |
-|---|---|
-| 🌐 Web (Frontend) | http://52.90.88.152 |
-| ⚙️ API (Backend) | http://52.90.88.152/api |
-| 🗄️ Base de Dades | Port `5432` (PostgreSQL) |
+| Servei | URL / Accés | Descripció |
+|---|---|---|
+| 🌐 **Plataforma Web (Frontend)** | [https://proyectobetterlife.duckdns.org](https://proyectobetterlife.duckdns.org) | Interfície d'usuari definitiva amb disseny complet (SSL Segur). |
+| ⚙️ **API del Sistema (Backend)** | [https://proyectobetterlife.duckdns.org/api/](https://proyectobetterlife.duckdns.org/api/) | Endpoint base per a les peticions de dades del sistema. |
+| 🗄️ **Panell d'Administració** | [https://proyectobetterlife.duckdns.org/admin/](https://proyectobetterlife.duckdns.org/admin/) | Panell de control i gestió dels models de Django. |
 
 ---
 
