@@ -1,32 +1,32 @@
-# 🚀 Better Life - Infraestructura Completa del Proyecto
+# 🚀 Better Life - Infraestructura Completa del Projecte
 
-Este repositorio unifica la infraestructura de **microservicios** (ASIX), la configuración del proxy inverso, el contenedor de frontend estático y el backend desarrollado en Django para el proyecto **Better Life**. Todo el entorno está completamente dockerizado y securizado para entornos de producción reales o laboratorios de evaluación avanzada (como AWS Academy).
+Aquest repositori unifica la infraestructura de **microserveis** (ASIX), la configuració del proxy invers, el contenidor de frontend estàtic i el backend desenvolupat en Django per al projecte **Better Life**. Tot l'entorn està completament dockeritzat i securitzat per a entorns de producció reals o laboratoris d'avaluació avançada (com AWS Academy).
 
 ---
 
 ## 🏗️ Arquitectura del Sistema
 
-El despliegue se organiza mediante **Docker Compose**, actuando un servidor **Nginx** como Proxy Inverso centralizado que maneja el tráfico cifrado y redirige las peticiones según el endpoint:
+El desplegament s'organitza mitjançant **Docker Compose**, actuant un servidor **Nginx** com a Proxy Invers centralitzat que gestiona el trànsit xifrat i redirigeix les peticions segons l'endpoint:
 
 ```
-          [ Cliente (Navegador) ]
+          [ Client (Navegador) ]
                      │
-              (Puerto 80 / 443)
+              (Port 80 / 443)
                      ▼
-       [ Proxy Inverso (Nginx + SSL) ]
+       [ Proxy Invers (Nginx + SSL) ]
  ┌───────────────────┼───────────────────┐
  ▼                   ▼                   ▼
-[/] (Frontend)  [/api/] [/admin/]   [/static/] (Estáticos)
-Better-Life-Web  Better-Life-API    Servidos directamente
-(Nginx Estático)  (Django Gunicorn)     por el Proxy
+[/] (Frontend)  [/api/] [/admin/]   [/static/] (Estàtics)
+Better-Life-Web  Better-Life-API    Servits directament
+(Nginx Estàtic)  (Django Gunicorn)     pel Proxy
 ```
 
-### Componentes principales:
+### Components principals:
 
-1. **Dominio Público:** Gestionado mediante un DNS dinámico gratuito en [DuckDNS](https://www.duckdns.org/) apuntando a la IP Elástica de la instancia EC2 (`proyectobetterlife.duckdns.org`).
-2. **Proxy Inverso (`proxy`):** Nginx configurado con soporte para HTTP/2 y SSL, encargado de la terminación TLS, redirección forzosa de HTTP a HTTPS y distribución de carga/rutas.
-3. **Servidor Frontend (`frontend`):** Un contenedor Nginx ligero (`nginx:alpine`) aislado que expone la interfaz de usuario definitiva del proyecto, sincronizada desde el repositorio de diseño.
-4. **Servidor Backend (`api`):** Core de la aplicación desarrollado en Django que expone la lógica de negocio y el panel de administración.
+1. **Domini Públic:** Gestionat mitjançant un DNS dinàmic gratuït a [DuckDNS](https://www.duckdns.org/) apuntant a la IP Elàstica de la instància EC2 (`proyectobetterlife.duckdns.org`).
+2. **Proxy Invers (`proxy`):** Nginx configurat amb suport per a HTTP/2 i SSL, encarregat de la terminació TLS, redirecció forçosa de HTTP a HTTPS i distribució de càrrega/rutes.
+3. **Servidor Frontend (`frontend`):** Un contenidor Nginx lleuger (`nginx:alpine`) aïllat que exposa la interfície d'usuari definitiva del projecte, sincronitzada des del repositori de disseny.
+4. **Servidor Backend (`api`):** Nucli de l'aplicació desenvolupat en Django que exposa la lògica de negoci i el panell d'administració.
 
 ---
 
@@ -71,36 +71,36 @@ sudo docker compose up -d
 
 ---
 
-## 📋 Requisitos Previos
+## 📋 Requisits Previs
 
-Antes de levantar el entorno en una nueva máquina, asegúrate de contar con:
+Abans d'aixecar l'entorn en una màquina nova, assegura't de tenir:
 
-- **Docker** y **Docker Compose** instalados y actualizados.
-- Una **IP Elástica** asociada a tu instancia EC2 en AWS.
-- Acceso al panel de **Grupos de Seguridad de AWS** para abrir los puertos de red.
-- Un **Personal Access Token (Classic)** de GitHub con alcance (`scope`) de `repo` para descargar componentes de repositorios privados.
+- **Docker** i **Docker Compose** instal·lats i actualitzats.
+- Una **IP Elàstica** associada a la teva instància EC2 a AWS.
+- Accés al panell de **Grups de Seguretat d'AWS** per obrir els ports de xarxa.
+- Un **Personal Access Token (Classic)** de GitHub amb àmbit (`scope`) de `repo` per descarregar components de repositoris privats.
 
 ---
 
-## 🛠️ Guía de Configuración Paso a Paso
+## 🛠️ Guia de Configuració Pas a Pas
 
-### 1. Configuración de Red y Seguridad (AWS)
+### 1. Configuració de Xarxa i Seguretat (AWS)
 
-En la consola de AWS, dentro del **Security Group** asignado a tu instancia EC2, debes abrir explícitamente las siguientes reglas de entrada (*Inbound Rules*):
+A la consola d'AWS, dins del **Security Group** assignat a la teva instància EC2, has d'obrir explícitament les següents regles d'entrada (*Inbound Rules*):
 
-- **SSH (Puerto 22):** Para tu IP de administración.
-- **HTTP (Puerto 80):** Origen `0.0.0.0/0` (Cualquier lugar). Requerido para la validación inicial del certificado y redirecciones.
-- **HTTPS (Puerto 443):** Origen `0.0.0.0/0` (Cualquier lugar). Requerido para el tráfico cifrado seguro (candado verde).
+- **SSH (Port 22):** Per a la teva IP d'administració.
+- **HTTP (Port 80):** Origen `0.0.0.0/0` (Qualsevol lloc). Necessari per a la validació inicial del certificat i redireccions.
+- **HTTPS (Port 443):** Origen `0.0.0.0/0` (Qualsevol lloc). Necessari per al trànsit xifrat segur (cadenat verd).
 
-### 2. Generación del Certificado SSL Seguro (Let's Encrypt)
+### 2. Generació del Certificat SSL Segur (Let's Encrypt)
 
-Para obtener un certificado válido y gratuito firmado por una autoridad certificadora oficial, se utiliza la imagen oficial de **Certbot** en modo independiente (*standalone*):
+Per obtenir un certificat vàlid i gratuït signat per una autoritat certificadora oficial, s'utilitza la imatge oficial de **Certbot** en mode independent (*standalone*):
 
 ```bash
-# 1. Detener temporalmente el proxy si está activo ocupando el puerto 80
+# 1. Aturar temporalment el proxy si està actiu ocupant el port 80
 sudo docker compose stop proxy
 
-# 2. Solicitar el certificado oficial a Let's Encrypt
+# 2. Sol·licitar el certificat oficial a Let's Encrypt
 sudo docker run -it --rm -p 80:80 \
   -v "/etc/letsencrypt:/etc/letsencrypt" \
   certbot/certbot certonly --standalone \
@@ -108,17 +108,17 @@ sudo docker run -it --rm -p 80:80 \
   -m tu_correo@email.com --agree-tos --no-eff-email
 ```
 
-Los certificados resultantes se guardarán de forma persistente en la ruta del host `/etc/letsencrypt/live/proyectobetterlife.duckdns.org/`.
+Els certificats resultants es guardaran de forma persistent a la ruta de l'host `/etc/letsencrypt/live/proyectobetterlife.duckdns.org/`.
 
-### 3. Configuración del Proxy Inverso (`proxy/default.conf`)
+### 3. Configuració del Proxy Invers (`proxy/default.conf`)
 
-El archivo de configuración de Nginx maneja de forma segura las rutas y los certificados enlazados mediante volúmenes:
+El fitxer de configuració de Nginx gestiona de forma segura les rutes i els certificats enllaçats mitjançant volums:
 
 ```nginx
 server {
     listen 80;
     server_name proyectobetterlife.duckdns.org;
-    # Forzar redirección limpia a HTTPS
+    # Forçar redirecció neta a HTTPS
     return 301 https://$host$request_uri;
 }
 
@@ -126,74 +126,74 @@ server {
     listen 443 ssl;
     server_name proyectobetterlife.duckdns.org;
 
-    # Certificados SSL mapeados
+    # Certificats SSL mapejats
     ssl_certificate /etc/letsencrypt/live/proyectobetterlife.duckdns.org/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/proyectobetterlife.duckdns.org/privkey.pem;
 
-    # Enrutamiento al Frontend Estático
+    # Enrutament al Frontend Estàtic
     location / {
         proxy_pass http://betterLife_web:80;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
-    # Enrutamiento a la API del Backend (Django)
+    # Enrutament a l'API del Backend (Django)
     location /api/ {
         proxy_pass http://betterLife_api:8000;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
-    # Enrutamiento al Administrador de Django
+    # Enrutament a l'Administrador de Django
     location /admin/ {
         proxy_pass http://betterLife_api:8000;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
-    # Servidor de archivos estáticos consolidados de Django (CSS/JS del Admin)
+    # Servidor de fitxers estàtics consolidats de Django (CSS/JS de l'Admin)
     location /static/ {
         alias /app/static/;
     }
 }
 ```
 
-### 4. Configuración Esencial del Backend (`settings.py`)
+### 4. Configuració Essencial del Backend (`settings.py`)
 
-Para que Django funcione en este entorno seguro de producción, las siguientes variables dentro de `Better-Life-Backend/better_life_backend/settings.py` deben estar configuradas estrictamente de la siguiente forma:
+Perquè Django funcioni en aquest entorn segur de producció, les següents variables dins de `Better-Life-Backend/better_life_backend/settings.py` han d'estar configurades estrictament de la manera següent:
 
 ```python
-# Permitir peticiones entrantes desde el dominio dinámico e IPs asociadas
+# Permetre peticions entrants des del domini dinàmic i IPs associades
 ALLOWED_HOSTS = ['proyectobetterlife.duckdns.org', 'localhost', '127.0.0.1', '*']
 
-# URL pública de los estáticos (Es vital la barra diagonal inicial '/')
+# URL pública dels estàtics (És vital la barra diagonal inicial '/')
 STATIC_URL = "/static/"
 
-# Ruta absoluta interna donde el comando collectstatic agrupará los archivos
+# Ruta absoluta interna on el comandament collectstatic agruparà els fitxers
 STATIC_ROOT = "/app/static"
 ```
 
-### 5. Integración del Frontend Definitivo
+### 5. Integració del Frontend Definitiu
 
-Para descargar la aplicación web estática actualizada desde el repositorio privado, se clona el proyecto mediante el uso de un Personal Access Token (PAT) de GitHub:
+Per descarregar l'aplicació web estàtica actualitzada des del repositori privat, es clona el projecte mitjançant l'ús d'un Personal Access Token (PAT) de GitHub:
 
 ```bash
-# Clonar el frontend definitivo dentro de la estructura del proyecto
+# Clonar el frontend definitiu dins de l'estructura del projecte
 git clone https://<TU_TOKEN_GHP>@github.com/STYvel868/Better-Life-Web.git
 
-# IMPORTANTE (Sensibilidad a Mayúsculas/Minúsculas en entornos Linux):
-# Si las carpetas del diseño se subieron originalmente como CSS o JS, deben renombrarse
-# obligatoriamente a minúsculas para evitar errores de carga de estilos (404 Not Found):
+# IMPORTANT (Sensibilitat a Majúscules/Minúscules en entorns Linux):
+# Si les carpetes del disseny es van pujar originalment com CSS o JS, s'han de reanomenar
+# obligatòriament a minúscules per evitar errors de càrrega d'estils (404 Not Found):
 mv Better-Life-Web/CSS Better-Life-Web/css 2>/dev/null || true
 mv Better-Life-Web/JS Better-Life-Web/js 2>/dev/null || true
 
-# Asignar permisos correctos de lectura para que el contenedor web pueda servirlos sin restricciones
+# Assignar permisos correctes de lectura perquè el contenidor web els pugui servir sense restriccions
 sudo chmod -R 755 Better-Life-Web
 ```
 
-### 6. Orquestación del Entorno (`docker-compose.yml`)
+### 6. Orquestació de l'Entorn (`docker-compose.yml`)
 
-La estructura del archivo Compose asocia correctamente las carpetas del frontend y los volúmenes del sistema de archivos estáticos consolidados:
+L'estructura del fitxer Compose associa correctament les carpetes del frontend i els volums del sistema de fitxers estàtics consolidats:
 
 ```yaml
   frontend:
@@ -221,79 +221,97 @@ La estructura del archivo Compose asocia correctamente las carpetas del frontend
 
 ---
 
-## 📅 Cronograma de Desenvolupament (8 Sprints)
+## 📅 Historial de Sprints i Evolució del Projecte
 
-### Sprint 1: Ciments i Orquestació
+### Sprint 1: Fonaments i Orquestació Inicial
 L'objectiu principal va ser estandarditzar l'entorn de treball per evitar conflictes de versions entre desenvolupadors:
-- **Estructura de Directoris:** Organització professional de carpetes per a codi font, configuracions de servidor i persistència de dades.
-- **Dockerització:** Creació del fitxer `docker-compose.yml` per gestionar contenidors lleugers basats en Alpine Linux.
-- **Entorn inicial:** Desplegament d'un servidor web estàtic i una API de proves per validar la comunicació interna.
+* **Estructura de Directoris:** Organització professional de carpetes per a codi font, configuracions de servidor i persistència de dades.
+* **Dockerització:** Creació del fitxer `docker-compose.yml` inicial per gestionar contenidors lleugers basats en Alpine Linux.
+* **Control de Versions:** Configuració del repositori de GitHub i establiment de les regles de branques.
 
-### Sprint 2: Virtualització i Control de Versions
-- Configuració del repositori de GitHub per al control de versions.
-- Selecció de l'entorn de desplegament inicial en entorn local.
+### Sprint 2: Disseny Avançat de la Base de Dades (ERD)
+Definició de l'estructura de dades central que suportarà tota la lògica del negoci:
+* **Model d'Entitats:** Creació del model de dades detallat per a la gestió d'usuaris, salut, entrenaments i fisioteràpia.
+* **Diagrama ERD:** Desenvolupament del diagrama Entitat-Relació professional per mapejar les claus primàries i foranes.
+* **Gestió de Secrets:** Ús estricte de variables d'entorn (`.env`) i `.gitignore` per protegir les credencials de connexió.
 
-### Sprint 3: Seguretat, Proxy i Xarxes Virtuals
-Vam elevar la infraestructura a un estàndard de producció:
-- **Xarxes Aïllades:** Implementació de xarxes virtuals per separar el trànsit de frontend i backend.
-- **Gestió de Secrets:** Ús estricte de variables d'entorn (`.env`) i `.gitignore` per protegir dades sensibles.
+### Sprint 3: Implementació del Motor de Dades i Persistència
+Aixecament del sistema d'emmagatzematge de dades segur i robust:
+* **Migració a PostgreSQL:** Substitució de motors bàsics de proves per una imatge oficial de PostgreSQL.
+* **Esquema Professional:** Execució del fitxer `schema.sql` utilitzant identificadors UUID per millorar la seguretat dels registres.
+* **Persistència Garantida:** Configuració de volums de Docker per assegurar que la informació sobrevisqui a reinicis del servidor.
 
-### Sprint 4: Persistència i Emmagatzematge
-- **Persistència Garantida:** Configuració de volums per assegurar que la informació de la base de dades sobrevisqui a reinicis del servidor.
-- Resolució de conflictes de permisos en volums de Docker.
+### Sprint 4: Desenvolupament i Conexió del Backend (API)
+Creació del nucli funcional de l'aplicació en entorn de desenvolupament local:
+* **Backend de Django:** Configuració de l'entorn base de la API i els models interns connectats a PostgreSQL.
+* **Xarxes Aïllades:** Implementació de xarxes virtuals internament a Docker per separar i protegir el trànsit de la base de dades del backend.
+* **Panell d'Administració:** Activació de la interfície de gestió de Django per a operacions internes.
 
-### Sprint 5: Disseny Avançat de la Base de Dades (ERD)
-- Creació del model de dades detallat per a la gestió de salut, entrenaments i fisioteràpia.
-- Desenvolupament del diagrama Entitat-Relació (ERD) professional.
+### Sprint 5: Desplegament Cloud (AWS EC2)
+Migració de tota la infraestructura local cap a un entorn cloud real:
+* **Instància AWS EC2:** Creació, configuració i connexió SSH a la màquina virtual en el núvol (AWS Academy).
+* **IP Elàstica i DNS:** Associació d'una IP fixa i enllaç amb el domini dinàmic gratuït de DuckDNS (`proyectobetterlife.duckdns.org`).
+* **Tallafocs (Security Groups):** Obertura inicial del port 22 (SSH) i port 80 (HTTP) per permetre el trànsit web públic.
 
-### Sprint 6: Implementació del Motor de Dades
-- **Migració a PostgreSQL 15:** Substitució de motors bàsics per una base de dades relacional robusta.
-- **Esquema Professional:** Execució d'`schema.sql` amb l'ús d'identificadors UUID per a millorar la seguretat.
+### Sprint 6: Proxy Invers (Nginx) i Enrutament
+Configuració del director d'orquestra del trànsit de la nostra xarxa a AWS:
+* **Punt d'Entrada Únic:** Configuració de Nginx per escoltar pel port 80 de la màquina de producció.
+* **Rutes de l'Arquitectura:** Redirecció interna de les peticions cap al contenidor del frontend (`/`) i cap al backend (`/api/` i `/admin/`).
+* **Servidor Estàtic:** Aïllament d'un contenidor Nginx independent per començar a servir les primeres proves del frontend.
 
-### Sprint 7: Proxy Invers (Nginx) i Orquestació
-- Configuració de **Nginx** com a únic punt d'entrada (Port 80).
-- El proxy s'encarrega de redirigir el trànsit internament, millorant la seguretat i simplificant l'accés.
+### Sprint 7: Seguretat Avançada (SSL / HTTPS)
+Protecció i xifrat de dades de l'usuari final mitjançant estàndards professionals:
+* **Implementació de Certbot:** Generació i validació d'un certificat SSL/TLS gratuït i oficial signat per Let's Encrypt.
+* **Nginx Securitzat:** Modificació de `default.conf` per obrir el port 443 (HTTPS) i mapejar els fitxers `.pem` del certificat.
+* **Redirecció Forçosa:** Configuració de Nginx per redirigir automàticament qualsevol intent d'accés per HTTP (port 80) cap a la via segura (HTTPS).
 
-### Sprint 8: Desplegament Cloud (AWS)
-- Migració final de tota la infraestructura a una instància **AWS EC2**.
-- Configuració de Security Groups (Tallafocs) per permetre el trànsit web públic.
-- Integració final del frontend real del projecte dins de l'orquestació.
+### Sprint 8: Integració del Frontend Definitiu i Git Privat
+Acoblament del disseny web definitiu programat per l'equip de DAW:
+* **Accés amb Personal Access Tokens:** Configuració de claus temporals `ghp_` a GitHub per poder descarregar el repositori privat de frontend des de la línia de comandes d'AWS.
+* **Resolució de Conflictes en Linux:** Correcció del sistema de majúscules/minúscules de les carpetes dels fitxers del disseny (`CSS`/`JS` a `css`/`js`) per evitar errors 404 de visualització.
+* **Permisos d'Usuari:** Assignació de permisos de lectura `755` sobre la nova carpeta del frontend perquè Nginx la pugui servir.
+
+### Sprint Final: Consolidació i Lliurament
+Tancament, optimització i preparació final del sistema per a la seva avaluació:
+* **Resolució d'Estàtics (Collectstatic):** Configuració de les variables `STATIC_ROOT` i `STATIC_URL` a Django per agrupar i exportar correctament els fitxers CSS del panell d'administració de producció.
+* **Persistència de dades reals:** Creació del Superusuari de control de la plataforma cloud.
+* **Auditoria de Codi:** Reconstrucció final amb `--build` de tots els contenidors Docker per assegurar estabilitat i pujada final del repositori net i documentat a GitHub.
 
 ---
 
-## 🛠️ Comandos de Operación y Mantenimiento Frecuentes
+## 🛠️ Comandaments d'Operació i Manteniment Freqüents
 
-### Despliegue inicial o reconstrucción tras cambios de código
+### Desplegament inicial o reconstrucció després de canvis de codi
 
-Cada vez que se modifique el código fuente o archivos de configuración como `settings.py`, se debe obligar a Docker a leer e incorporar los cambios reconstruyendo las imágenes limpias:
+Cada vegada que es modifiqui el codi font o fitxers de configuració com `settings.py`, cal forçar Docker a llegir i incorporar els canvis reconstruint les imatges netes:
 
 ```bash
 sudo docker compose up -d --build
 ```
 
-### Consolidación y publicación de los diseños estáticos de Django
+### Consolidació i publicació dels estàtics de Django
 
-Si el panel de administración pierde sus estilos CSS tras un despliegue (se visualiza sin formato), se ejecuta la siguiente secuencia para empaquetarlos dentro de la API y exportarlos a la ruta compartida que lee el Proxy Inverso:
+Si el panell d'administració perd els seus estils CSS després d'un desplegament (es visualitza sense format), s'executa la seqüència següent per empaquetar-los dins de l'API i exportar-los a la ruta compartida que llegeix el Proxy Invers:
 
 ```bash
-# 1. Ejecutar el recolector de archivos estáticos de Django internamente
+# 1. Executar el recol·lector de fitxers estàtics de Django internament
 sudo docker compose exec api python manage.py collectstatic --noinput
 
-# 2. Extraer los archivos del contenedor hacia el volumen del host leído por Nginx
+# 2. Extreure els fitxers del contenidor cap al volum de l'host llegit per Nginx
 sudo docker cp betterLife_api:/app/static/. ./Better-Life-Backend/static/
 ```
 
-### Creación de un usuario Administrador (Superuser)
+### Creació d'un usuari Administrador (Superuser)
 
-Para gestionar los modelos de datos de la base de datos desde la interfaz de producción segura:
+Per gestionar els models de dades de la base de dades des de la interfície de producció segura:
 
 ```bash
 sudo docker compose exec api python manage.py createsuperuser
 ```
 
-### Verificación de registros de errores (Logs)
+### Verificació de registres d'errors (Logs)
 
-En caso de fallos en el enrutamiento o problemas de acceso, se comprueba el estado en tiempo real del tráfico en el proxy:
+En cas de fallades en l'enrutament o problemes d'accés, es comprova l'estat en temps real del trànsit al proxy:
 
 ```bash
 sudo docker compose logs proxy
@@ -314,4 +332,4 @@ sudo docker compose logs proxy
 
 ---
 
-¡El entorno de infraestructura está configurado siguiendo los estándares de producción de alta disponibilidad, securizado por TLS y listo para producción! 🚀
+L'entorn d'infraestructura està configurat seguint els estàndards de producció d'alta disponibilitat, securitzat per TLS i llest per a producció!
