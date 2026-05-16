@@ -1,3 +1,5 @@
+version: '3.8'
+
 services:
   # Base de Datos (PostgreSQL 15)
   db:
@@ -31,26 +33,29 @@ services:
     container_name: betterLife_web
     restart: always
     volumes:
-      - ./www:/usr/share/nginx/html:ro
+      - ./Better-Life-Web:/usr/share/nginx/html:ro
     networks:
       - frontend_net
 
-  # Proxy Inverso (Nginx - La única puerta de entrada)
+  # Proxy Inverso (Nginx - Única puerta de entrada)
   proxy:
     image: nginx:alpine
     container_name: betterLife_proxy
     restart: always
     ports:
       - "80:80"
+      - "443:443"
     volumes:
       - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./Better-Life-Backend/static:/app/static:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
-      - frontend
       - api
+      - frontend
     networks:
       - frontend_net
 
-  # Administrador de BD
+  # Administrador de BD (pgAdmin)
   pgadmin:
     image: dpage/pgadmin4
     container_name: betterLife_pgadmin
@@ -58,6 +63,7 @@ services:
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
     ports:
       - "8080:80"
     networks:
